@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER STONE — Luxury Tiles &amp; Marble Showroom</title>
+  <meta name="description" content="Where Natural Beauty Meets Timeless Design. Discover premium marble, porcelain tiles, and architectural surfaces at Atelier Stone." />
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-ivory: #FAF8F5;
+      --bg-white: #FFFFFF;
+      --bg-sand: #EAE3D9;
+      --taupe: #B8A99A;
+      --taupe-dark: #75685C;
+      --charcoal: #1C1B19;
+      --charcoal-soft: #2E2C28;
+      --gold: #C5A572;
+      --gold-dark: #A68652;
+      --border-light: rgba(28, 27, 25, 0.1);
+      --border-gold: rgba(197, 165, 114, 0.4);
+      --shadow-sm: 0 4px 20px rgba(28, 27, 25, 0.05);
+      --shadow-md: 0 12px 36px rgba(28, 27, 25, 0.08);
+      --shadow-lg: 0 24px 60px rgba(28, 27, 25, 0.16);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1280px;
+      --header-height: 82px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--charcoal);
+      background-color: var(--bg-ivory);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, .font-serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.75rem;
+    }
+
+    .section {
+      padding: 6rem 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.85rem;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 26px;
+      height: 1px;
+      background-color: var(--gold);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--charcoal);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.98rem;
+      color: var(--taupe-dark);
+      max-width: 600px;
+      line-height: 1.75;
+    }
+
+    .section-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header.center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.9rem 1.85rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.35s var(--ease-luxury);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--charcoal);
+      color: var(--bg-white);
+      border: 1px solid var(--charcoal);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-dark);
+      border-color: var(--gold-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--charcoal);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--bg-white);
+      border-color: var(--bg-white);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--charcoal);
+      border: 1px solid var(--charcoal);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--charcoal);
+      color: var(--bg-white);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--bg-white);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-outline-light:hover {
+      background-color: var(--bg-white);
+      color: var(--charcoal);
+      border-color: var(--bg-white);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-height);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      transition: all 0.4s var(--ease-luxury);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(28, 27, 25, 0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    .site-header.scrolled {
+      height: 72px;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--bg-white);
+      transition: color 0.35s ease;
+      flex-shrink: 0;
+    }
+
+    .site-header.scrolled .brand {
+      color: var(--charcoal);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 0.25rem;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      position: relative;
+      padding: 0.3rem 0;
+      transition: color 0.3s ease;
+    }
+
+    .site-header.scrolled .nav-link {
+      color: var(--charcoal);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--gold);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .header-cta {
+      padding: 0.65rem 1.3rem;
+      font-size: 0.7rem;
+    }
+
+    .site-header:not(.scrolled) .header-cta {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: var(--charcoal);
+    }
+
+    .site-header:not(.scrolled) .header-cta:hover {
+      background-color: var(--bg-white);
+      border-color: var(--bg-white);
+    }
+
+    /* Mobile Hamburger */
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 1100;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background-color: var(--bg-white);
+      transition: transform 0.35s ease, opacity 0.3s ease, background-color 0.3s ease;
+    }
+
+    .site-header.scrolled .menu-toggle span {
+      background-color: var(--charcoal);
+    }
+
+    .menu-toggle.active span {
+      background-color: var(--charcoal);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(28, 27, 25, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1040;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(360px, 86vw);
+      height: 100vh;
+      background-color: var(--bg-white);
+      z-index: 1050;
+      padding: 5.5rem 2rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      transition: right 0.45s var(--ease-luxury);
+    }
+
+    .mobile-drawer.open {
+      right: 0;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .mobile-nav-links a {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      color: var(--charcoal);
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.6rem;
+      transition: color 0.3s ease;
+    }
+
+    .mobile-nav-links a:hover {
+      color: var(--gold-dark);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: var(--charcoal);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      animation: kenBurns 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        105deg,
+        rgba(28, 27, 25, 0.8) 0%,
+        rgba(28, 27, 25, 0.55) 55%,
+        rgba(28, 27, 25, 0.3) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 740px;
+      padding-top: var(--header-height);
+      color: var(--bg-white);
+    }
+
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-tagline::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background-color: var(--gold);
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 6vw, 4.9rem);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: #EFE6D5;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 540px;
+      line-height: 1.75;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    /* ==========================================================================
+       4. PRODUCT COLLECTIONS
+       ========================================================================== */
+    .collections-section {
+      background-color: var(--bg-white);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 3rem;
+    }
+
+    .filter-btn {
+      padding: 0.6rem 1.4rem;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--taupe-dark);
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--charcoal);
+    }
+
+    .filter-btn.active {
+      background-color: var(--charcoal);
+      border-color: var(--charcoal);
+      color: var(--bg-white);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.6rem;
+    }
+
+    .product-card {
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury), border-color 0.35s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-gold);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: var(--bg-sand);
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-luxury);
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background-color: rgba(255, 255, 255, 0.94);
+      color: var(--charcoal);
+    }
+
+    .product-body {
+      padding: 1.35rem 1.25rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-name {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+
+    .product-price {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .product-price span {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--taupe-dark);
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--taupe-dark);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .product-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .btn-details {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      transition: color 0.25s ease;
+    }
+
+    .btn-details:hover {
+      color: var(--gold-dark);
+    }
+
+    .btn-order-sm {
+      padding: 0.48rem 0.9rem;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      background-color: var(--charcoal);
+      color: var(--bg-white);
+      border-radius: 2px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-order-sm:hover {
+      background-color: var(--gold-dark);
+    }
+
+    /* ==========================================================================
+       5. ABOUT THE SHOWROOM
+       ========================================================================== */
+    .about-section {
+      background-color: var(--bg-ivory);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    .about-media {
+      position: relative;
+    }
+
+    .about-img-main {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: var(--bg-sand);
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-accent-frame {
+      position: absolute;
+      top: -18px;
+      left: -18px;
+      width: 55%;
+      height: 55%;
+      border: 1px solid var(--gold);
+      z-index: -1;
+    }
+
+    .about-content p {
+      font-size: 0.98rem;
+      color: var(--taupe-dark);
+      margin-bottom: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .pillar-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+
+    .pillar-text {
+      font-size: 0.85rem;
+      color: var(--taupe-dark);
+    }
+
+    /* ==========================================================================
+       6. DESIGN INSPIRATION GALLERY
+       ========================================================================== */
+    .gallery-section {
+      background-color: var(--bg-white);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--bg-sand);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-luxury);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(28, 27, 25, 0.78) 0%, rgba(28, 27, 25, 0.1) 60%, transparent 100%);
+      color: var(--bg-white);
+    }
+
+    .gallery-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .gallery-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+    }
+
+    /* ==========================================================================
+       7. WHY CHOOSE US
+       ========================================================================== */
+    .features-section {
+      background-color: var(--bg-sand);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background-color: var(--bg-white);
+      padding: 2.2rem 1.75rem;
+      border: 1px solid var(--border-light);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      color: var(--gold-dark);
+      margin-bottom: 1.25rem;
+    }
+
+    .feature-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--charcoal);
+      margin-bottom: 0.6rem;
+    }
+
+    .feature-text {
+      font-size: 0.87rem;
+      color: var(--taupe-dark);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       8. PROJECT SHOWCASE
+       ========================================================================== */
+    .projects-section {
+      background-color: var(--bg-ivory);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+      background-color: var(--bg-sand);
+    }
+
+    .project-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-luxury);
+    }
+
+    .project-card:hover .project-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .concept-pill {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background-color: rgba(28, 27, 25, 0.82);
+      color: var(--gold);
+    }
+
+    .project-body {
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--charcoal);
+      margin-bottom: 0.55rem;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--taupe-dark);
+      line-height: 1.65;
+      margin-bottom: 1.1rem;
+      flex-grow: 1;
+    }
+
+    .project-materials {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--gold-dark);
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* ==========================================================================
+       9. QUOTE / ORDER REQUEST FORM
+       ========================================================================== */
+    .contact-section {
+      background-color: var(--bg-white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-details {
+      margin-top: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .contact-item-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item-value {
+      font-size: 0.95rem;
+      color: var(--charcoal);
+    }
+
+    .quote-form-card {
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-light);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      background-color: var(--bg-white);
+      border: 1px solid rgba(28, 27, 25, 0.16);
+      border-radius: 2px;
+      font-size: 0.92rem;
+      color: var(--charcoal);
+      transition: border-color 0.25s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+    }
+
+    .form-control.invalid {
+      border-color: #9E3B33;
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-error {
+      font-size: 0.74rem;
+      color: #9E3B33;
+      display: none;
+    }
+
+    .form-group.has-error .form-error {
+      display: block;
+    }
+
+    .form-submit-row {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .form-disclaimer {
+      font-size: 0.75rem;
+      color: var(--taupe-dark);
+      text-align: center;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+    }
+
+    .form-success.visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 1.2rem;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-dark);
+    }
+
+    /* ==========================================================================
+       10. MODALS (PRODUCT DETAILS & DEMO NOTICE)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(28, 27, 25, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-white);
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--charcoal);
+      z-index: 10;
+      transition: all 0.25s ease;
+    }
+
+    .modal-close:hover {
+      background-color: var(--charcoal);
+      color: var(--bg-white);
+    }
+
+    .modal-image {
+      min-height: 340px;
+      background-color: var(--bg-sand);
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-content {
+      padding: 2.5rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modal-category {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-title {
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-price {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-bottom: 1rem;
+    }
+
+    .modal-price span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--taupe-dark);
+    }
+
+    .modal-desc {
+      font-size: 0.92rem;
+      color: var(--taupe-dark);
+      line-height: 1.7;
+      margin-bottom: 1.4rem;
+    }
+
+    .modal-specs {
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 1rem 0;
+      margin-bottom: 1.35rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem 1rem;
+    }
+
+    .spec-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--taupe-dark);
+      display: block;
+    }
+
+    .spec-value {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .modal-apps-title {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 0.55rem;
+    }
+
+    .modal-apps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .app-tag {
+      padding: 0.3rem 0.7rem;
+      font-size: 0.74rem;
+      background-color: var(--bg-sand);
+      color: var(--charcoal);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    /* Demo Notice Pop-up */
+    .demo-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 490px;
+      background-color: var(--bg-white);
+      padding: 2.75rem 2.25rem 2.25rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border-top: 3px solid var(--gold);
+    }
+
+    .demo-notice-box {
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-gold);
+      padding: 1.15rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+
+    .demo-notice-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.35rem;
+    }
+
+    .demo-product-summary {
+      font-size: 0.85rem;
+      color: var(--taupe-dark);
+      line-height: 1.6;
+    }
+
+    .demo-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 1.25rem;
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: #141311;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 4.5rem 0 2rem;
+      border-top: 1px solid rgba(197, 165, 114, 0.2);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr 0.9fr 1fr;
+      gap: 2.75rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand-desc {
+      font-size: 0.87rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.62);
+      margin-top: 1rem;
+      max-width: 300px;
+    }
+
+    .footer-heading {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.15rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-links a, .footer-links button {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.72);
+      text-align: left;
+      transition: color 0.25s ease;
+    }
+
+    .footer-links a:hover, .footer-links button:hover {
+      color: var(--gold);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.8);
+      transition: all 0.25s ease;
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      padding-top: 1.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* ==========================================================================
+       12. FLOATING WHATSAPP BUTTON
+       ========================================================================== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background-color: #1F4E3D;
+      color: #FFFFFF;
+      padding: 0.8rem 1.2rem;
+      border-radius: 50px;
+      box-shadow: 0 10px 26px rgba(28, 27, 25, 0.28);
+      border: 1px solid rgba(197, 165, 114, 0.4);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .whatsapp-float:hover {
+      background-color: #27624D;
+      transform: translateY(-3px);
+    }
+
+    .whatsapp-float svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1100px) {
+      .products-grid,
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .nav-desktop {
+        display: none;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.75rem;
+      }
+      .gallery-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .modal-dialog {
+        grid-template-columns: 1fr;
+      }
+      .modal-image {
+        min-height: 240px;
+        max-height: 300px;
+      }
+      .about-accent-frame {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 1.2rem;
+      }
+      .section {
+        padding: 4.25rem 0;
+      }
+      .products-grid,
+      .gallery-grid,
+      .features-grid,
+      .projects-grid,
+      .footer-grid,
+      .form-grid,
+      .modal-specs,
+      .about-pillars {
+        grid-template-columns: 1fr;
+      }
+      .quote-form-card {
+        padding: 1.75rem 1.25rem;
+      }
+      .modal-content {
+        padding: 1.6rem 1.25rem;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .whatsapp-float span {
+        display: none;
+      }
+      .whatsapp-float {
+        padding: 0.85rem;
+        bottom: 1.2rem;
+        right: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER & NAVIGATION -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Atelier Stone Home">
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="4" width="32" height="32" stroke="currentColor" stroke-width="1.2" />
+          <path d="M20 9L31 29H9L20 9Z" stroke="#C5A572" stroke-width="1.3" />
+          <line x1="14" y1="22" x2="26" y2="22" stroke="#C5A572" stroke-width="1.1" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Atelier Stone</span>
+          <span class="brand-sub">Luxury Tiles &amp; Marble</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#collections" class="nav-link">Collections</a>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="btn btn-primary header-cta">Get a Quote</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <nav class="mobile-nav-links">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#collections" class="mobile-link">Collections</a>
+      <a href="#about" class="mobile-link">About Us</a>
+      <a href="#gallery" class="mobile-link">Gallery</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </nav>
+    <div>
+      <a href="#contact" class="btn btn-primary mobile-link" style="width:100%; margin-bottom:1rem;">Get a Quote</a>
+      <p style="font-size:0.78rem; color:var(--taupe-dark); text-align:center;">Where Natural Beauty Meets Timeless Design.</p>
+    </div>
+  </aside>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&q=85"
+          alt="Luxury marble interior showroom"
+        />
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-tagline">Where Natural Beauty Meets Timeless Design</div>
+          <h1 class="hero-title">Transform Your Spaces With <em>Timeless Stone.</em></h1>
+          <p class="hero-subtitle">
+            Discover premium marble, porcelain tiles, and architectural surfaces designed to elevate every space.
+          </p>
+          <div class="hero-actions">
+            <a href="#collections" class="btn btn-gold">Explore Collections</a>
+            <a href="#contact" class="btn btn-outline-light">Request a Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT COLLECTIONS -->
+    <section class="section collections-section" id="collections">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Curated Surfaces</span>
+          <h2 class="section-title">Architectural Collections</h2>
+          <p class="section-subtitle">
+            Explore our refined selection of natural marble, travertine, and contemporary porcelain tiles with transparent PKR pricing per square foot.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter collections">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="Marble" type="button">Marble</button>
+          <button class="filter-btn" data-filter="Porcelain" type="button">Porcelain</button>
+          <button class="filter-btn" data-filter="Floor Tiles" type="button">Floor Tiles</button>
+          <button class="filter-btn" data-filter="Wall Tiles" type="button">Wall Tiles</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media">
+            <div class="about-img-main">
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80"
+                alt="Architectural stone interior"
+                loading="lazy"
+              />
+            </div>
+            <div class="about-accent-frame" aria-hidden="true"></div>
+          </div>
+
+          <div class="about-content">
+            <span class="eyebrow">About the Showroom</span>
+            <h2 class="section-title">A Quiet Study in Stone &amp; Proportion</h2>
+            <p>
+              Atelier Stone is a concept architectural materials showroom dedicated to the enduring beauty of natural marble, travertine, and finely engineered porcelain surfaces. Every slab and tile is selected for visual harmony, subtle veining, and tactile depth.
+            </p>
+            <p>
+              Whether you are designing a private residence, a serene bathroom suite, or a refined commercial interior, our approach centers on thoughtful material pairing and practical guidance to match natural light and daily living.
+            </p>
+            <div class="about-pillars">
+              <div>
+                <h3 class="pillar-title">Material Integrity</h3>
+                <p class="pillar-text">Balanced veining, natural warmth, and refined finishes across every collection.</p>
+              </div>
+              <div>
+                <h3 class="pillar-title">Guided Selection</h3>
+                <p class="pillar-text">Practical assistance matching stone and porcelain to your exact space.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESIGN INSPIRATION GALLERY -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Design Inspiration</span>
+          <h2 class="section-title">Spaces Defined by Stone</h2>
+          <p class="section-subtitle">
+            See how natural marble and architectural tiles bring quiet elegance to living rooms, kitchens, bathrooms, and outdoor spaces.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Luxury living room marble flooring" loading="lazy" />
+            <div class="gallery-caption">
+              <span class="gallery-tag">Living Spaces</span>
+              <h3 class="gallery-title">Luxury Living Room Marble Flooring</h3>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=900&q=80" alt="Modern bathroom wall tiles" loading="lazy" />
+            <div class="gallery-caption">
+              <span class="gallery-tag">Sanctuary</span>
+              <h3 class="gallery-title">Modern Bathroom Wall Tiles</h3>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=900&q=80" alt="Elegant kitchen countertops" loading="lazy" />
+            <div class="gallery-caption">
+              <span class="gallery-tag">Culinary</span>
+              <h3 class="gallery-title">Elegant Kitchen Countertops</h3>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" alt="Hotel lobby marble flooring" loading="lazy" />
+            <div class="gallery-caption">
+              <span class="gallery-tag">Hospitality</span>
+              <h3 class="gallery-title">Hotel Lobby Marble Flooring</h3>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80" alt="Contemporary outdoor tile designs" loading="lazy" />
+            <div class="gallery-caption">
+              <span class="gallery-tag">Exterior</span>
+              <h3 class="gallery-title">Contemporary Outdoor Tile Designs</h3>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=80" alt="Premium staircase marble" loading="lazy" />
+            <div class="gallery-caption">
+              <span class="gallery-tag">Architecture</span>
+              <h3 class="gallery-title">Premium Staircase Marble</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section features-section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">The Atelier Approach</span>
+          <h2 class="section-title">Why Choose Us</h2>
+          <p class="section-subtitle">
+            A calm, design-first experience focused on quality materials and tailored architectural recommendations.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <polygon points="24,6 42,16 42,32 24,42 6,32 6,16" />
+              <line x1="24" y1="6" x2="24" y2="42" />
+              <line x1="6" y1="16" x2="42" y2="32" />
+            </svg>
+            <h3 class="feature-title">Premium Material Selection</h3>
+            <p class="feature-text">Carefully chosen natural marble, travertine, and high-grade porcelain finishes suited for refined interiors.</p>
+          </div>
+          <div class="feature-card">
+            <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <rect x="8" y="8" width="14" height="14" />
+              <rect x="26" y="8" width="14" height="14" />
+              <rect x="8" y="26" width="14" height="14" />
+              <rect x="26" y="26" width="14" height="14" />
+            </svg>
+            <h3 class="feature-title">Elegant Design Options</h3>
+            <p class="feature-text">A versatile palette ranging from soft Carrara veining to warm wood-effect and matte concrete textures.</p>
+          </div>
+          <div class="feature-card">
+            <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <circle cx="24" cy="24" r="16" />
+              <path d="M16 24l5 5 11-11" />
+            </svg>
+            <h3 class="feature-title">Expert Product Guidance</h3>
+            <p class="feature-text">Practical support to help you evaluate slip resistance, finish, thickness, and lighting compatibility.</p>
+          </div>
+          <div class="feature-card">
+            <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M6 38h36M10 38V20l14-10 14 10v18" />
+              <rect x="19" y="26" width="10" height="12" />
+            </svg>
+            <h3 class="feature-title">Solutions For Every Space</h3>
+            <p class="feature-text">Cohesive surface collections for floors, walls, feature stairs, wet rooms, kitchens, and outdoor terraces.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT SHOWCASE -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Portfolio Concepts</span>
+          <h2 class="section-title">Project Showcase</h2>
+          <p class="section-subtitle">
+            Illustrative interior design concepts demonstrating how Atelier Stone surfaces pair together across spaces.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-img-wrap">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Modern Luxury Residence" loading="lazy" />
+              <span class="concept-pill">Concept Showcase</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Modern Luxury Residence</h3>
+              <p class="project-desc">An open-plan living concept pairing expansive light marble flooring with warm travertine accent walls and natural oak furnishings.</p>
+              <div class="project-materials">Carrara White Marble &amp; Travertine Stone</div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-img-wrap">
+              <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80" alt="Contemporary Bathroom" loading="lazy" />
+              <span class="concept-pill">Concept Showcase</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Contemporary Bathroom</h3>
+              <p class="project-desc">A serene spa-inspired suite concept combining book-matched veined marble wall cladding with matte stone-effect porcelain flooring.</p>
+              <div class="project-materials">Calacatta Gold Marble &amp; Premium Porcelain</div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-img-wrap">
+              <img src="https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&w=900&q=80" alt="Elegant Commercial Interior" loading="lazy" />
+              <span class="concept-pill">Concept Showcase</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Elegant Commercial Interior</h3>
+              <p class="project-desc">A boutique lounge and reception concept balancing dramatic dark marble contrast with architectural concrete-finish porcelain tiles.</p>
+              <div class="project-materials">Black Marquina Marble &amp; Concrete Finish Tiles</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE / ORDER REQUEST FORM -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <span class="eyebrow">Request a Consultation</span>
+            <h2 class="section-title">Begin Your Material Inquiry</h2>
+            <p class="section-subtitle">
+              Share your project details or select a stone from our collection to request an estimate or sample consultation.
+            </p>
+            <div class="contact-details">
+              <div>
+                <div class="contact-item-label">Showroom Address (Demo Placeholder)</div>
+                <div class="contact-item-value">Suite 402, Architectural Design District, Gulberg</div>
+              </div>
+              <div>
+                <div class="contact-item-label">Phone / WhatsApp</div>
+                <div class="contact-item-value">+92 300 0000000</div>
+              </div>
+              <div>
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-value">inquiries@atelierstone.example</div>
+              </div>
+              <div>
+                <div class="contact-item-label">Hours</div>
+                <div class="contact-item-value">Monday – Saturday: 10:00 AM – 7:00 PM</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quote-form-card">
+            <form id="quoteForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="fullName" class="form-label">Full Name *</label>
+                  <input type="text" id="fullName" class="form-control" placeholder="Your full name" required />
+                  <span class="form-error">Please enter your full name.</span>
+                </div>
+                <div class="form-group">
+                  <label for="phone" class="form-label">Phone Number *</label>
+                  <input type="tel" id="phone" class="form-control" placeholder="+92 300 0000000" required />
+                  <span class="form-error">Please enter a valid phone number.</span>
+                </div>
+                <div class="form-group">
+                  <label for="email" class="form-label">Email *</label>
+                  <input type="email" id="email" class="form-control" placeholder="you@example.com" required />
+                  <span class="form-error">Please enter a valid email address.</span>
+                </div>
+                <div class="form-group">
+                  <label for="productInterest" class="form-label">Product Interest</label>
+                  <select id="productInterest" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                  <label for="quantity" class="form-label">Quantity (sq. ft.)</label>
+                  <input type="number" id="quantity" class="form-control" min="1" placeholder="e.g. 500" />
+                </div>
+                <div class="form-group">
+                  <label for="projectType" class="form-label">Project Type</label>
+                  <select id="projectType" class="form-control">
+                    <option value="Residential">Residential</option>
+                    <option value="Commercial">Commercial</option>
+                    <option value="Renovation">Renovation</option>
+                    <option value="Architectural Specification">Architectural Specification</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="message" class="form-label">Message *</label>
+                  <textarea id="message" class="form-control" placeholder="Tell us about your space, timeline, or preferred finish..." required></textarea>
+                  <span class="form-error">Please enter a short message.</span>
+                </div>
+              </div>
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary" style="width:100%;">Submit Quote Request</button>
+                <p class="form-disclaimer">Demo Preview: Inquiries are validated locally and not sent to a live server.</p>
+              </div>
+            </form>
+
+            <div class="form-success" id="formSuccess">
+              <div class="success-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </div>
+              <h3 style="font-size:1.85rem; margin-bottom:0.5rem;">Inquiry Prepared</h3>
+              <p style="font-size:0.9rem; color:var(--taupe-dark); margin-bottom:1.4rem;">
+                This is a demo website from AB - Digital Services. Your details are validated on-screen and not sent to a live server.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.7rem;">
+                <a id="sendWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Send via WhatsApp</a>
+                <button type="button" id="resetFormBtn" class="btn btn-outline">New Inquiry</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-content">
+        <div class="modal-category" id="modalCategory"></div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-price" id="modalPrice"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="modal-apps-title">Available Applications</div>
+        <div class="modal-apps" id="modalApps"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="modalPlaceOrder">Place Order</button>
+          <a id="modalWhatsAppLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request Price / WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AB - DIGITAL SERVICES DEMO POP-UP MODAL -->
+  <div class="modal-overlay" id="demoModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="demo-dialog">
+      <button class="modal-close" id="demoModalClose" type="button" aria-label="Close demo notice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="success-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 6L9 17l-5-5" />
+        </svg>
+      </div>
+      <h2 style="font-size:2rem; color:var(--charcoal); margin-bottom:0.3rem;">Order Request Received</h2>
+      <div class="demo-notice-box">
+        <div class="demo-notice-title">This is a demo website from AB - Digital Services.</div>
+        <div class="demo-product-summary" id="demoProductSummary"></div>
+      </div>
+      <div class="demo-actions">
+        <a href="https://abubakarbutt-digitalservices.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="width:100%;">Visit AB - Digital Services Portfolio</a>
+        <button type="button" class="btn btn-primary" id="demoModalOk" style="width:100%;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand" style="color:#FFFFFF;">
+            <svg class="brand-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4" y="4" width="32" height="32" stroke="currentColor" stroke-width="1.2" />
+              <path d="M20 9L31 29H9L20 9Z" stroke="#C5A572" stroke-width="1.3" />
+              <line x1="14" y1="22" x2="26" y2="22" stroke="#C5A572" stroke-width="1.1" />
+            </svg>
+            <div class="brand-text">
+              <span class="brand-name">Atelier Stone</span>
+              <span class="brand-sub">Luxury Tiles &amp; Marble</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            Where Natural Beauty Meets Timeless Design. A curated showcase of natural marble, travertine, and architectural porcelain tiles.
+          </p>
+          <div class="social-row">
+            <a href="#contact" class="social-link" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+              </svg>
+            </a>
+            <a href="#contact" class="social-link" aria-label="Pinterest">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 7v10M8.5 11.5C8.5 9.5 10 8 12 8s3.5 1.5 3.5 3.5-1.5 3.5-3.5 3.5" />
+              </svg>
+            </a>
+            <a href="#contact" class="social-link" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <line x1="8" y1="11" x2="8" y2="16" />
+                <line x1="8" y1="8" x2="8" y2="8.01" />
+                <path d="M12 16v-5M12 13a2 2 0 0 1 4 0v3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#gallery">Inspiration Gallery</a></li>
+            <li><a href="#projects">Project Showcase</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Categories</h3>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-filter-link" data-filter="Marble">Marble</button></li>
+            <li><button type="button" class="footer-filter-link" data-filter="Porcelain">Porcelain</button></li>
+            <li><button type="button" class="footer-filter-link" data-filter="Floor Tiles">Floor Tiles</button></li>
+            <li><button type="button" class="footer-filter-link" data-filter="Wall Tiles">Wall Tiles</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Showroom Contact</h3>
+          <ul class="footer-links">
+            <li>Suite 402, Design District, Gulberg</li>
+            <li>+92 300 0000000</li>
+            <li>inquiries@atelierstone.example</li>
+            <li>Mon – Sat: 10:00 AM – 7:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Atelier Stone. Fictional portfolio demo website.</span>
+        <span>Demo crafted by <a href="https://abubakarbutt-digitalservices.netlify.app" target="_blank" rel="noopener noreferrer" style="color:var(--gold); border-bottom:1px solid rgba(197,165,114,0.45);">AB - Digital Services</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a
+    id="floatingWhatsApp"
+    class="whatsapp-float"
+    href="https://wa.me/923000000000"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Inquire on WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.26-8.24zm-3.52 4.1c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.97 2.64 1.11 2.82c.14.18 1.91 2.92 4.63 4.09 2.29.98 2.75.79 3.25.74.5-.05 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.32-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.44-.46-.61-.46z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- ALL JAVASCRIPT STRICTLY INSIDE A SINGLE SCRIPT TAG -->
+  <script>
+    const WHATSAPP_NUMBER = "923000000000";
+
+    const PRODUCTS = [
+      {
+        id: "carrara-white",
+        name: "Carrara White Marble",
+        badge: "Marble",
+        pricePkr: 520,
+        categories: ["Marble", "Wall Tiles", "Floor Tiles"],
+        shortDesc: "Classic soft white marble featuring delicate feathery grey veining for serene, luminous interiors.",
+        fullDesc: "A timeless architectural stone celebrated for its cool alabaster background and fine, organic grey veins. Ideal for bringing quiet sophistication to living rooms, bathroom walls, and refined entryways.",
+        origin: "Quarried Natural Stone",
+        finish: "Polished / Honed",
+        thickness: "18 mm – 20 mm",
+        absorption: "< 0.5%",
+        applications: ["Living Room Floors", "Bathroom Walls", "Vanity Tops", "Feature Staircases"],
+        image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "black-marquina",
+        name: "Black Marquina Marble",
+        badge: "Marble",
+        pricePkr: 580,
+        categories: ["Marble", "Floor Tiles", "Wall Tiles"],
+        shortDesc: "Deep charcoal-black marble dramatically contrasted with crisp ivory mineral veining.",
+        fullDesc: "A bold, sculptural natural stone defined by its rich obsidian tone and striking white calcite veins. Perfect for creating focal walls, boutique reception desks, and refined powder rooms.",
+        origin: "Natural Dark Marble",
+        finish: "Polished / Matte Honed",
+        thickness: "18 mm – 20 mm",
+        absorption: "< 0.4%",
+        applications: ["Feature Walls", "Hotel Lobbies", "Powder Rooms", "Fireplace Surrounds"],
+        image: "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "travertine-stone",
+        name: "Travertine Stone",
+        badge: "Marble",
+        pricePkr: 460,
+        categories: ["Marble", "Wall Tiles", "Floor Tiles"],
+        shortDesc: "Warm sand-beige limestone with subtle linear pores and an earthy, organic texture.",
+        fullDesc: "Prized in contemporary minimalist architecture, Travertine delivers soft warmth and understated movement. Available vein-cut or cross-cut to suit tranquil residential and hospitality spaces.",
+        origin: "Natural Limestone / Travertine",
+        finish: "Honed / Brushed",
+        thickness: "15 mm – 20 mm",
+        absorption: "1.2% – 2.5% (Sealed)",
+        applications: ["Interior Flooring", "Wall Cladding", "Spa Bathrooms", "Covered Patios"],
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "calacatta-gold",
+        name: "Calacatta Gold Marble",
+        badge: "Marble",
+        pricePkr: 750,
+        categories: ["Marble", "Wall Tiles"],
+        shortDesc: "Warm ivory stone illuminated by sweeping taupe and subtle champagne-gold veining.",
+        fullDesc: "A signature statement surface combining a luminous marble-white canvas with sculptural gold and soft grey veining. Frequently specified for book-matched walls and kitchen islands.",
+        origin: "Natural Stone (Calacatta Selection)",
+        finish: "Polished / Silk Honed",
+        thickness: "20 mm",
+        absorption: "< 0.5%",
+        applications: ["Kitchen Countertops", "Book-Matched Walls", "Master Bathrooms", "Statement Foyers"],
+        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "premium-porcelain",
+        name: "Premium Porcelain Tiles",
+        badge: "Porcelain",
+        pricePkr: 340,
+        categories: ["Porcelain", "Floor Tiles", "Wall Tiles"],
+        shortDesc: "Large-format architectural porcelain engineered for effortless elegance and durability.",
+        fullDesc: "High-density rectified porcelain slabs designed to achieve seamless stone aesthetics with minimal grout lines. Resistant to moisture, stains, and everyday wear across busy interiors.",
+        origin: "Engineered Full-Body Porcelain",
+        finish: "Matte / Satin / Lappato",
+        thickness: "9 mm – 10 mm",
+        absorption: "< 0.1%",
+        applications: ["Open-Plan Floors", "Commercial Spaces", "Kitchen Backsplashes", "Wet Rooms"],
+        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "concrete-finish",
+        name: "Concrete Finish Tiles",
+        badge: "Porcelain",
+        pricePkr: 320,
+        categories: ["Porcelain", "Floor Tiles"],
+        shortDesc: "Minimalist architectural matte tiles capturing the quiet balance of troweled concrete.",
+        fullDesc: "Offering soft tonal variations in warm taupe and greige, Concrete Finish Tiles anchor modern interiors with a calm, gallery-like backdrop that pairs effortlessly with wood and brass.",
+        origin: "Rectified Porcelain Stoneware",
+        finish: "Soft Matte (Anti-Slip Option)",
+        thickness: "9 mm – 10 mm",
+        absorption: "< 0.1%",
+        applications: ["Modern Lofts", "Office Interiors", "Retail Showrooms", "Minimalist Bathrooms"],
+        image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "wood-effect",
+        name: "Wood Effect Tiles",
+        badge: "Porcelain",
+        pricePkr: 380,
+        categories: ["Porcelain", "Floor Tiles"],
+        shortDesc: "Warm oak-inspired porcelain planks blending organic timber grain with stone resilience.",
+        fullDesc: "Enjoy the inviting texture of natural wood in spaces where moisture resistance matters most. Crafted with subtle matte grain detailing for bedrooms, lounges, and modern kitchens.",
+        origin: "Glazed Porcelain Plank",
+        finish: "Natural Textured Matte",
+        thickness: "9 mm",
+        absorption: "< 0.2%",
+        applications: ["Bedrooms", "Living Areas", "Kitchen Floors", "Boutique Cafés"],
+        image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "outdoor-floor",
+        name: "Outdoor Floor Tiles",
+        badge: "Porcelain",
+        pricePkr: 360,
+        categories: ["Porcelain", "Floor Tiles"],
+        shortDesc: "Slip-resistant heavy-duty stone-look tiles crafted for terraces, courtyards, and walkways.",
+        fullDesc: "Engineered for exterior performance, these textured porcelain pavers withstand changing weather while preserving a refined, natural limestone appearance around pools and gardens.",
+        origin: "Exterior Structural Porcelain",
+        finish: "R11 Anti-Slip Textured",
+        thickness: "18 mm – 20 mm",
+        absorption: "< 0.1%",
+        applications: ["Terraces & Patios", "Pool Surrounds", "Garden Pathways", "Exterior Steps"],
+        image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    let activeModalProduct = null;
+
+    function buildWhatsAppUrl(productName, customText) {
+      const product = PRODUCTS.find(function (p) { return p.name === productName; });
+      const priceNote = product ? " (PKR " + product.pricePkr + " / sq. ft.)" : "";
+      let text = "Hello Atelier Stone, I would like to inquire about your tiles and marble collection.";
+      if (customText) {
+        text = customText;
+      } else if (productName && productName !== "General Inquiry") {
+        text = "Hello Atelier Stone, I would like to inquire about \"" + productName + "\"" + priceNote + ". Please share availability details.";
+      }
+      return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+    }
+
+    function updateFloatingWhatsApp(productName) {
+      const btn = document.getElementById("floatingWhatsApp");
+      if (btn) {
+        btn.href = buildWhatsAppUrl(productName || "");
+      }
+    }
+
+    function renderProducts(filter) {
+      const grid = document.getElementById("productsGrid");
+      if (!grid) return;
+
+      const filtered = (!filter || filter === "all")
+        ? PRODUCTS
+        : PRODUCTS.filter(function (p) { return p.categories.indexOf(filter) !== -1; });
+
+      grid.innerHTML = filtered.map(function (p) {
+        return '<article class="product-card">'
+          + '<div class="product-img-wrap">'
+          + '<img src="' + p.image + '" alt="' + p.name + '" loading="lazy" />'
+          + '<span class="product-badge">' + p.badge + '</span>'
+          + '</div>'
+          + '<div class="product-body">'
+          + '<h3 class="product-name">' + p.name + '</h3>'
+          + '<div class="product-price">PKR ' + p.pricePkr + ' <span>/ sq. ft.</span></div>'
+          + '<p class="product-desc">' + p.shortDesc + '</p>'
+          + '<div class="product-actions">'
+          + '<button type="button" class="btn-details" data-details-id="' + p.id + '">View Details</button>'
+          + '<button type="button" class="btn-order-sm" data-order-id="' + p.id + '">Order Now</button>'
+          + '</div>'
+          + '</div>'
+          + '</article>';
+      }).join("");
+
+      grid.querySelectorAll("[data-details-id]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openProductModal(btn.getAttribute("data-details-id"));
+        });
+      });
+
+      grid.querySelectorAll("[data-order-id]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const p = PRODUCTS.find(function (item) { return item.id === btn.getAttribute("data-order-id"); });
+          if (p) {
+            updateFloatingWhatsApp(p.name);
+            openDemoModal(p.name + " — PKR " + p.pricePkr + " / sq. ft.");
+          }
+        });
+      });
+    }
+
+    function populateProductDropdown() {
+      const select = document.getElementById("productInterest");
+      if (!select) return;
+      const options = ['<option value="General Inquiry">General Inquiry</option>']
+        .concat(PRODUCTS.map(function (p) {
+          return '<option value="' + p.name + '">' + p.name + ' (PKR ' + p.pricePkr + ' / sq. ft.)</option>';
+        }));
+      select.innerHTML = options.join("");
+    }
+
+    function openProductModal(productId) {
+      const p = PRODUCTS.find(function (item) { return item.id === productId; });
+      if (!p) return;
+      activeModalProduct = p;
+
+      document.getElementById("modalImg").src = p.image;
+      document.getElementById("modalImg").alt = p.name;
+      document.getElementById("modalCategory").textContent = p.categories.join("  •  ");
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalPrice").innerHTML = "PKR " + p.pricePkr + " <span>/ sq. ft.</span>";
+      document.getElementById("modalDesc").textContent = p.fullDesc;
+
+      document.getElementById("modalSpecs").innerHTML =
+        '<div><span class="spec-label">Material</span><span class="spec-value">' + p.origin + '</span></div>'
+        + '<div><span class="spec-label">Finish</span><span class="spec-value">' + p.finish + '</span></div>'
+        + '<div><span class="spec-label">Thickness</span><span class="spec-value">' + p.thickness + '</span></div>'
+        + '<div><span class="spec-label">Water Absorption</span><span class="spec-value">' + p.absorption + '</span></div>';
+
+      document.getElementById("modalApps").innerHTML = p.applications.map(function (a) {
+        return '<span class="app-tag">' + a + '</span>';
+      }).join("");
+
+      document.getElementById("modalWhatsAppLink").href = buildWhatsAppUrl(p.name);
+      updateFloatingWhatsApp(p.name);
+
+      const modal = document.getElementById("productModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById("productModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function openDemoModal(summaryText) {
+      const modal = document.getElementById("demoModal");
+      const summary = document.getElementById("demoProductSummary");
+      if (summary) {
+        summary.textContent = summaryText
+          ? "Selected: " + summaryText
+          : "Your order request has been recorded for this demo showcase.";
+      }
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDemoModal() {
+      const modal = document.getElementById("demoModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      renderProducts("all");
+      populateProductDropdown();
+      updateFloatingWhatsApp("");
+
+      // Header scroll effect
+      const header = document.getElementById("siteHeader");
+      window.addEventListener("scroll", function () {
+        header.classList.toggle("scrolled", window.scrollY > 36);
+      });
+
+      // Mobile drawer
+      const menuToggle = document.getElementById("menuToggle");
+      const drawer = document.getElementById("mobileDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+
+      function toggleDrawer(forceOpen) {
+        const isOpen = typeof forceOpen === "boolean" ? forceOpen : !drawer.classList.contains("open");
+        drawer.classList.toggle("open", isOpen);
+        backdrop.classList.toggle("open", isOpen);
+        menuToggle.classList.toggle("active", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      }
+
+      menuToggle.addEventListener("click", function () { toggleDrawer(); });
+      backdrop.addEventListener("click", function () { toggleDrawer(false); });
+      drawer.querySelectorAll(".mobile-link").forEach(function (link) {
+        link.addEventListener("click", function () { toggleDrawer(false); });
+      });
+
+      // Filter buttons
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          renderProducts(btn.getAttribute("data-filter"));
+        });
+      });
+
+      // Footer category links
+      document.querySelectorAll(".footer-filter-link").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const cat = btn.getAttribute("data-filter");
+          document.getElementById("collections").scrollIntoView({ behavior: "smooth" });
+          filterButtons.forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-filter") === cat);
+          });
+          renderProducts(cat);
+        });
+      });
+
+      // Product modal events
+      const productModal = document.getElementById("productModal");
+      document.getElementById("modalClose").addEventListener("click", closeProductModal);
+      productModal.addEventListener("click", function (e) {
+        if (e.target === productModal) closeProductModal();
+      });
+      document.getElementById("modalPlaceOrder").addEventListener("click", function () {
+        const p = activeModalProduct;
+        closeProductModal();
+        if (p) {
+          openDemoModal(p.name + " — PKR " + p.pricePkr + " / sq. ft.");
+        }
+      });
+
+      // Demo modal events
+      const demoModal = document.getElementById("demoModal");
+      document.getElementById("demoModalClose").addEventListener("click", closeDemoModal);
+      document.getElementById("demoModalOk").addEventListener("click", closeDemoModal);
+      demoModal.addEventListener("click", function (e) {
+        if (e.target === demoModal) closeDemoModal();
+      });
+
+      // Quote form validation & submit
+      const form = document.getElementById("quoteForm");
+      const successBox = document.getElementById("formSuccess");
+      const sendWaBtn = document.getElementById("sendWhatsAppBtn");
+      const resetBtn = document.getElementById("resetFormBtn");
+
+      function setError(el, show) {
+        el.closest(".form-group").classList.toggle("has-error", show);
+        el.classList.toggle("invalid", show);
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        let valid = true;
+
+        const nameEl = document.getElementById("fullName");
+        const phoneEl = document.getElementById("phone");
+        const emailEl = document.getElementById("email");
+        const productEl = document.getElementById("productInterest");
+        const qtyEl = document.getElementById("quantity");
+        const projectEl = document.getElementById("projectType");
+        const msgEl = document.getElementById("message");
+
+        if (nameEl.value.trim().length < 2) { setError(nameEl, true); valid = false; } else { setError(nameEl, false); }
+        if (phoneEl.value.replace(/[^0-9+]/g, "").length < 7) { setError(phoneEl, true); valid = false; } else { setError(phoneEl, false); }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) { setError(emailEl, true); valid = false; } else { setError(emailEl, false); }
+        if (msgEl.value.trim().length < 5) { setError(msgEl, true); valid = false; } else { setError(msgEl, false); }
+
+        if (!valid) return;
+
+        const prod = PRODUCTS.find(function (p) { return p.name === productEl.value; });
+        const priceText = prod ? " (PKR " + prod.pricePkr + " / sq. ft.)" : "";
+        const qtyText = qtyEl.value ? qtyEl.value + " sq. ft." : "Not specified";
+
+        const waMsg = [
+          "Hello Atelier Stone,",
+          "Name: " + nameEl.value.trim(),
+          "Phone: " + phoneEl.value.trim(),
+          "Email: " + emailEl.value.trim(),
+          "Product: " + productEl.value + priceText,
+          "Quantity: " + qtyText,
+          "Project Type: " + projectEl.value,
+          "Message: " + msgEl.value.trim()
+        ].join("\n");
+
+        sendWaBtn.href = buildWhatsAppUrl(productEl.value, waMsg);
+        updateFloatingWhatsApp(productEl.value);
+
+        form.style.display = "none";
+        successBox.classList.add("visible");
+        openDemoModal(productEl.value + priceText + " • Qty: " + qtyText);
+      });
+
+      resetBtn.addEventListener("click", function () {
+        form.reset();
+        form.style.display = "block";
+        successBox.classList.remove("visible");
+      });
+    });
+  </script>
+</body>
+</html>

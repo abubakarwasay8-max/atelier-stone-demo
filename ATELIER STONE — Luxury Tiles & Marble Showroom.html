@@ -1573,7 +1573,7 @@
           <span class="eyebrow">Curated Surfaces</span>
           <h2 class="section-title">Architectural Collections</h2>
           <p class="section-subtitle">
-            Explore our refined selection of natural marble, travertine, and contemporary porcelain tiles with transparent PKR pricing per square foot.
+            Explore our refined selection of natural marble, travertine, and contemporary porcelain tiles with transparent PKR pricing with material-specific measurement units.
           </p>
         </div>
 
@@ -1841,7 +1841,7 @@
                   <select id="productInterest" class="form-control"></select>
                 </div>
                 <div class="form-group">
-                  <label for="quantity" class="form-label">Quantity (sq. ft.)</label>
+                  <label for="quantity" class="form-label">Quantity (select a product first)</label>
                   <input type="number" id="quantity" class="form-control" min="1" placeholder="e.g. 500" />
                 </div>
                 <div class="form-group">
@@ -2166,11 +2166,19 @@
       }
     ];
 
+    function getProductUnit(product) {
+      return product && product.badge === "Marble" ? "sq. ft." : "sq. m.";
+    }
+
+    function getProductPriceLabel(product) {
+      return "PKR " + product.pricePkr + " / " + getProductUnit(product);
+    }
+
     let activeModalProduct = null;
 
     function buildWhatsAppUrl(productName, customText) {
       const product = PRODUCTS.find(function (p) { return p.name === productName; });
-      const priceNote = product ? " (PKR " + product.pricePkr + " / sq. ft.)" : "";
+      const priceNote = product ? " (" + getProductPriceLabel(product) + ")" : "";
       let text = "Hello Atelier Stone, I would like to inquire about your tiles and marble collection.";
       if (customText) {
         text = customText;
@@ -2203,7 +2211,7 @@
           + '</div>'
           + '<div class="product-body">'
           + '<h3 class="product-name">' + p.name + '</h3>'
-          + '<div class="product-price">PKR ' + p.pricePkr + ' <span>/ sq. ft.</span></div>'
+          + '<div class="product-price">PKR ' + p.pricePkr + ' <span>/ ' + getProductUnit(p) + '</span></div>'
           + '<p class="product-desc">' + p.shortDesc + '</p>'
           + '<div class="product-actions">'
           + '<button type="button" class="btn-details" data-details-id="' + p.id + '">View Details</button>'
@@ -2224,7 +2232,7 @@
           const p = PRODUCTS.find(function (item) { return item.id === btn.getAttribute("data-order-id"); });
           if (p) {
             updateFloatingWhatsApp(p.name);
-            openDemoModal(p.name + " — PKR " + p.pricePkr + " / sq. ft.");
+            openDemoModal(p.name + " — " + getProductPriceLabel(p));
           }
         });
       });
@@ -2235,7 +2243,7 @@
       if (!select) return;
       const options = ['<option value="General Inquiry">General Inquiry</option>']
         .concat(PRODUCTS.map(function (p) {
-          return '<option value="' + p.name + '">' + p.name + ' (PKR ' + p.pricePkr + ' / sq. ft.)</option>';
+          return '<option value="' + p.name + '">' + p.name + ' (' + getProductPriceLabel(p) + ')</option>';
         }));
       select.innerHTML = options.join("");
     }
@@ -2249,7 +2257,7 @@
       document.getElementById("modalImg").alt = p.name;
       document.getElementById("modalCategory").textContent = p.categories.join("  •  ");
       document.getElementById("modalTitle").textContent = p.name;
-      document.getElementById("modalPrice").innerHTML = "PKR " + p.pricePkr + " <span>/ sq. ft.</span>";
+      document.getElementById("modalPrice").innerHTML = "PKR " + p.pricePkr + " <span>/ " + getProductUnit(p) + "</span>";
       document.getElementById("modalDesc").textContent = p.fullDesc;
 
       document.getElementById("modalSpecs").innerHTML =
@@ -2360,7 +2368,7 @@
         const p = activeModalProduct;
         closeProductModal();
         if (p) {
-          openDemoModal(p.name + " — PKR " + p.pricePkr + " / sq. ft.");
+          openDemoModal(p.name + " — " + getProductPriceLabel(p));
         }
       });
 
@@ -2377,6 +2385,11 @@
       const successBox = document.getElementById("formSuccess");
       const sendWaBtn = document.getElementById("sendWhatsAppBtn");
       const resetBtn = document.getElementById("resetFormBtn");
+      productEl.addEventListener("change", function () {
+        const selected = PRODUCTS.find(function (p) { return p.name === productEl.value; });
+        const quantityLabel = document.querySelector('label[for="quantity"]');
+        if (quantityLabel) quantityLabel.textContent = selected ? "Quantity (" + getProductUnit(selected) + ")" : "Quantity (select a product first)";
+      });
 
       function setError(el, show) {
         el.closest(".form-group").classList.toggle("has-error", show);
@@ -2403,8 +2416,8 @@
         if (!valid) return;
 
         const prod = PRODUCTS.find(function (p) { return p.name === productEl.value; });
-        const priceText = prod ? " (PKR " + prod.pricePkr + " / sq. ft.)" : "";
-        const qtyText = qtyEl.value ? qtyEl.value + " sq. ft." : "Not specified";
+        const priceText = prod ? " (" + getProductPriceLabel(prod) + ")" : "";
+        const qtyText = qtyEl.value ? qtyEl.value + " " + (prod ? getProductUnit(prod) : "unit not selected") : "Not specified";
 
         const waMsg = [
           "Hello Atelier Stone,",
